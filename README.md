@@ -136,21 +136,23 @@ gtkwave fifo.vcd
 
 The asynchronous FIFO is implemented on the Xilinx ZedBoard using Vivado.
 
-### 6.1 Vivado RTL Schematic
+## 6. FPGA Implementation Using Xilinx Vivado
 
-[📄 Click Here to View Vivado RTL Schematic](https://github.com/GoramVishal/Asynchronous_gray_FIFO_Verilog/blob/main/FPGA_Vivado/schematic.pdf)
+The asynchronous FIFO is implemented on the Xilinx ZedBoard using Xilinx Vivado.
 
-### 6.2 FPGA Block Diagram Using VIO and ILA
+### 6.1 FPGA Block Diagram Using VIO and ILA
 
-[📄 Click Here to View FPGA Block Diagram](https://github.com/GoramVishal/Asynchronous_gray_FIFO_Verilog/blob/main/FPGA_Vivado/block_diagram_using_vio%26ila.pdf)
+The following block diagram illustrates the FPGA implementation using Virtual Input/Output (VIO) and Integrated Logic Analyzer (ILA).
 
-### 6.3 FPGA Implementation Result
+[📄 View FPGA Block Diagram Using VIO and ILA](./block_diagram_using_vio%26ila.pdf)
 
-![Vivado FPGA Results](./FPGA_Vivado/results.jpeg)
+### 6.2 FPGA Implementation Results
 
-### 6.4 FPGA Constraints
+![Vivado FPGA Results](./results.jpeg)
 
-The XDC constraints file is available in the `FPGA_Vivado/Constraints/` directory.
+### 6.3 FPGA Constraints
+
+The XDC constraints file is available in the `Constraints/` directory.
 
 ## 7. ASIC Implementation Using Cadence Tools
 
