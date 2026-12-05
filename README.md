@@ -139,7 +139,7 @@ The asynchronous FIFO is implemented on the Xilinx ZedBoard using Vivado.
 
 The FPGA implementation uses a 32-bit data width to make the design suitable for the available physical I/O resources of the board.
 
-### FPGA Implementation Steps
+### 6.1 FPGA Implementation Steps
 
 1. Create a Vivado project.
 2. Add the FIFO Verilog RTL.
@@ -150,34 +150,46 @@ The FPGA implementation uses a 32-bit data width to make the design suitable for
 7. Program the ZedBoard.
 8. Observe the FIFO operation using VIO and ILA.
 
-### FPGA Design Resources
+### 6.2 Vivado RTL Schematic
 
-**FPGA Block Diagram Using VIO and ILA**
+[📄 View Vivado RTL Schematic (PDF)](./FPGA_Vivado/schematic.pdf)
 
-[View FPGA Block Diagram (PDF)](./block_diagram_using_vio%26ila.pdf)
+### 6.3 FPGA Block Diagram Using VIO and ILA
 
-**FPGA Constraints**
+[📄 View FPGA Block Diagram (PDF)](./FPGA_Vivado/block_diagram_using_vio%26ila.pdf)
 
-The XDC constraints file is available in the `Constraints/` directory.
+### 6.4 FPGA Constraints
 
-**FPGA Implementation Result**
+The XDC constraints file is available in the `FPGA_Vivado/Constraints/` directory.
 
-![Vivado FPGA Results](./results.jpeg)
+### 6.5 FPGA Implementation Results
+
+![Vivado FPGA Results](./FPGA_Vivado/results.jpeg)
+
+### 6.6 FPGA Power Reports
+
+**Power Report 1**
+
+![FPGA Power Report 1](./FPGA_Vivado/power_report1.png)
+
+**Power Report 2**
+
+![FPGA Power Report 2](./FPGA_Vivado/power_report2.png)
 
 ## 7. ASIC Implementation Using Cadence Tools
 
 The same FIFO design is also considered for ASIC implementation using Cadence tools.
 
-### ASIC Design Flow
+### 7.1 ASIC Design Flow
 
 **RTL Design → Synthesis → Floorplanning → Placement → Clock Tree Synthesis → Routing**
 
-### Tools Used
+### 7.2 Tools Used
 
-- Cadence Genus – RTL synthesis
-- Cadence Innovus – Physical design
+- **Cadence Genus:** RTL synthesis.
+- **Cadence Innovus:** Physical design.
 
-### ASIC Design Results
+### 7.3 ASIC Design Results
 
 **Genus Area Report**
 
@@ -189,7 +201,7 @@ The same FIFO design is also considered for ASIC implementation using Cadence to
 
 **Power Report**
 
-[View Power Report](./ASIC_Cadence/power_report.txt)
+[View ASIC Power Report](./ASIC_Cadence/power_report.txt)
 
 **Floorplan Result**
 
@@ -199,11 +211,9 @@ The same FIFO design is also considered for ASIC implementation using Cadence to
 
 ![FIFO Routed Layout](./ASIC_Cadence/fifo_layout_routed.png)
 
-**Power Analysis Results**
+**Simulation Result**
 
-![Power Report 1](./ASIC_Cadence/power_report1.png)
-
-![Power Report 2](./ASIC_Cadence/power_report2.png)
+![ASIC Simulation Results](./ASIC_Cadence/simulation_results.png)
 
 ## 8. FPGA and ASIC Comparison
 
@@ -223,11 +233,11 @@ Actual numerical comparisons should be added after confirming the corresponding 
 
 ## 9. Project Documentation
 
-The complete project report provides detailed information about the asynchronous FIFO design, architecture, Verilog implementation, simulation, FPGA implementation, and ASIC design analysis.
+The complete project report contains detailed information about the FIFO architecture, Verilog implementation, simulation results, FPGA implementation, and ASIC design analysis.
 
-**Complete Project Report**
+**📄 Complete Project Report**
 
-[📄 View / Open Project Report (PDF)](./Documentation/Asynchronous_FIFO_Project_Report.pdf)
+[Open Documentation Folder and View Project Report (PDF)](./Documentation/)
 
 ## 10. Repository Structure
 
@@ -235,21 +245,26 @@ The complete project report provides detailed information about the asynchronous
 Asynchronous_gray_FIFO_Verilog/
 │
 ├── ASIC_Cadence/
+│   ├── README.md
 │   ├── fifo_layout_floorplan.gif
 │   ├── fifo_layout_routed.png
 │   ├── genus_area.rpt
 │   ├── netlist.v
 │   ├── power_report.txt
-│   ├── power_report1.png
-│   └── power_report2.png
+│   └── simulation_results.png
 │
 ├── Documentation/
-│   └── Asynchronous_FIFO_Project_Report.pdf
+│   ├── Project Report (PDF)
+│   └── README.md
 │
 ├── FPGA_Vivado/
-│
-├── Constraints/
-│   └── FIFO constraints file (.xdc)
+│   ├── Constraints/
+│   ├── README.md
+│   ├── schematic.pdf
+│   ├── block_diagram_using_vio&ila.pdf
+│   ├── power_report1.png
+│   ├── power_report2.png
+│   └── results.jpeg
 │
 ├── RTL/
 │   └── fifo.v
@@ -257,8 +272,6 @@ Asynchronous_gray_FIFO_Verilog/
 ├── Testbench/
 │   └── fifo_tb.v
 │
-├── block_diagram_using_vio&ila.pdf
-├── results.jpeg
 └── README.md
 ```
 
@@ -271,7 +284,7 @@ Asynchronous_gray_FIFO_Verilog/
 | GTKWave | Waveform analysis |
 | Xilinx Vivado | FPGA design and implementation |
 | ZedBoard | FPGA hardware platform |
-| VIO | Virtual input/output |
+| VIO | Virtual Input/Output |
 | ILA | Integrated Logic Analyzer |
 | Cadence Genus | ASIC synthesis |
 | Cadence Innovus | ASIC physical design |
