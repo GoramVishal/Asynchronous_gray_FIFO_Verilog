@@ -79,7 +79,7 @@ Gray Code is used because only one bit changes between consecutive Gray Code val
 The binary-to-Gray conversion equation is:
 
 \[
-G = B \oplus (B >> 1)
+G = B ^ (B >> 1)
 \]
 
 Where:
@@ -202,11 +202,7 @@ The same FIFO design is also considered for ASIC implementation using Cadence to
 
 ![FIFO Routed Layout](./ASIC_Cadence/fifo_layout_routed.png)
 
-**Power Analysis Results**
 
-![Power Report 1](./ASIC_Cadence/power_report1.png)
-
-![Power Report 2](./ASIC_Cadence/power_report2.png)
 
 ## 8. FPGA and ASIC Comparison
 
@@ -293,10 +289,5 @@ The project also explores FPGA implementation using Xilinx Vivado and ASIC synth
 
 Through simulation, FPGA implementation, and ASIC design analysis, the project provides practical experience with asynchronous FIFO architecture, clock-domain crossing, Verilog RTL design, and digital VLSI implementation.
 
-## 13. Author
 
-**Vishal Goram**
 
-GitHub: [GoramVishal](https://github.com/GoramVishal)
-
-Project Repository: [Asynchronous Gray Code FIFO Using Verilog](https://github.com/GoramVishal/Asynchronous_gray_FIFO_Verilog)
