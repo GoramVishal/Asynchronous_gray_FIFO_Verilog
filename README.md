@@ -79,14 +79,14 @@ Gray Code is used because only one bit changes between consecutive Gray Code val
 The binary-to-Gray conversion equation is:
 
 \[
-G = B \oplus (B >> 1)
+G = B ^ (B >> 1)
 \]
 
 Where:
 
 - \(G\) = Gray Code value
 - \(B\) = Binary value
-- \(\oplus\) = XOR operation
+- \(^) = XOR operation
 - \(>>\) = Right shift operation
 
 ### 4.4 FIFO Full and Empty Detection
@@ -162,7 +162,6 @@ The following block diagram illustrates the FPGA implementation using Virtual In
 
 ![FPGA Block Diagram Using VIO and ILA](./FPGA_Vivado/block_diagram_vio%26ila.png)
 
-[View Original FPGA Block Diagram PDF](./FPGA_Vivado/block_diagram_using_vio%26ila.pdf)
 
 ### 6.4 FPGA Implementation Results
 
