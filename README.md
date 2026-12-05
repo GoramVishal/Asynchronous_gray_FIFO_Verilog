@@ -236,14 +236,13 @@ The project explores the implementation of the asynchronous FIFO in both FPGA an
 The implementation reports can be used to study area, power, and timing characteristics.
 
 Actual numerical comparisons should be added after confirming the corresponding report values and ensuring that the measurement conditions are comparable.
-
 ## 9. Project Documentation
 
-The complete project report contains detailed information about the asynchronous FIFO architecture, Verilog RTL design, simulation results, FPGA implementation, and ASIC implementation.
+The complete project report includes the FIFO architecture, Verilog RTL design, simulation results, FPGA implementation, and ASIC implementation.
 
 **Complete Project Report**
 
-[📄 Open Project Documentation Folder](./Documentation/)
+[📄 View / Open Asynchronous FIFO Project Report (PDF)](./Documentation/Async_Gray_Code_FIFO_Project_Report.pdf)
 
 ## 10. Repository Structure
 
@@ -320,10 +319,4 @@ The project also explores FPGA implementation using Xilinx Vivado and ASIC synth
 
 Through simulation, FPGA implementation, and ASIC design analysis, the project provides practical experience with asynchronous FIFO architecture, clock-domain crossing, Verilog RTL design, and digital VLSI implementation.
 
-## 14. Author
 
-**Vishal Goram**
-
-GitHub Profile: [GoramVishal](https://github.com/GoramVishal)
-
-Project Repository: [Asynchronous Gray Code FIFO Using Verilog](https://github.com/GoramVishal/Asynchronous_gray_FIFO_Verilog)
