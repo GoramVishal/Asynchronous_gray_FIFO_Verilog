@@ -135,9 +135,9 @@ gtkwave fifo.vcd
 
 ## 6. FPGA Implementation Using Xilinx Vivado
 
-The asynchronous FIFO is implemented on the Xilinx ZedBoard using Vivado.
+The asynchronous FIFO is implemented on the Xilinx ZedBoard using Xilinx Vivado.
 
-The FPGA implementation uses a 32-bit data width to make the design suitable for the available physical I/O resources of the board.
+The FPGA implementation uses a 32-bit data width to accommodate the available physical I/O resources of the board.
 
 ### 6.1 FPGA Implementation Steps
 
@@ -152,21 +152,23 @@ The FPGA implementation uses a 32-bit data width to make the design suitable for
 
 ### 6.2 Vivado RTL Schematic
 
-[📄 View Vivado RTL Schematic (PDF)](./FPGA_Vivado/schematic.pdf)
+The following schematic illustrates the RTL design of the asynchronous FIFO.
+
+![Vivado RTL Schematic](./FPGA_Vivado/schematic.png)
 
 ### 6.3 FPGA Block Diagram Using VIO and ILA
 
-[📄 View FPGA Block Diagram (PDF)](./FPGA_Vivado/block_diagram_using_vio%26ila.pdf)
+The following block diagram illustrates the FPGA implementation using Virtual Input/Output (VIO) and Integrated Logic Analyzer (ILA).
 
-### 6.4 FPGA Constraints
+![FPGA Block Diagram Using VIO and ILA](./FPGA_Vivado/block_diagram_vio%26ila.png)
 
-The XDC constraints file is available in the `FPGA_Vivado/Constraints/` directory.
+[View Original FPGA Block Diagram PDF](./FPGA_Vivado/block_diagram_using_vio%26ila.pdf)
 
-### 6.5 FPGA Implementation Results
+### 6.4 FPGA Implementation Results
 
 ![Vivado FPGA Results](./FPGA_Vivado/results.jpeg)
 
-### 6.6 FPGA Power Reports
+### 6.5 FPGA Power Reports
 
 **Power Report 1**
 
@@ -175,6 +177,10 @@ The XDC constraints file is available in the `FPGA_Vivado/Constraints/` director
 **Power Report 2**
 
 ![FPGA Power Report 2](./FPGA_Vivado/power_report2.png)
+
+### 6.6 FPGA Constraints
+
+The XDC constraints file is available in the `FPGA_Vivado/Constraints/` directory.
 
 ## 7. ASIC Implementation Using Cadence Tools
 
@@ -233,11 +239,11 @@ Actual numerical comparisons should be added after confirming the corresponding 
 
 ## 9. Project Documentation
 
-The complete project report contains detailed information about the FIFO architecture, Verilog implementation, simulation results, FPGA implementation, and ASIC design analysis.
+The complete project report contains detailed information about the asynchronous FIFO architecture, Verilog RTL design, simulation results, FPGA implementation, and ASIC implementation.
 
-**📄 Complete Project Report**
+**Complete Project Report**
 
-[Open Documentation Folder and View Project Report (PDF)](./Documentation/)
+[📄 Open Project Documentation Folder](./Documentation/)
 
 ## 10. Repository Structure
 
@@ -254,22 +260,25 @@ Asynchronous_gray_FIFO_Verilog/
 │   └── simulation_results.png
 │
 ├── Documentation/
-│   ├── Project Report (PDF)
+│   ├── Async_Gray_Code_FIFO_Project_Report.pdf
 │   └── README.md
 │
 ├── FPGA_Vivado/
 │   ├── Constraints/
 │   ├── README.md
-│   ├── schematic.pdf
 │   ├── block_diagram_using_vio&ila.pdf
+│   ├── block_diagram_vio&ila.png
+│   ├── schematic.png
 │   ├── power_report1.png
 │   ├── power_report2.png
 │   └── results.jpeg
 │
 ├── RTL/
+│   ├── README.md
 │   └── fifo.v
 │
 ├── Testbench/
+│   ├── README.md
 │   └── fifo_tb.v
 │
 └── README.md
@@ -307,6 +316,14 @@ This project demonstrates the design and implementation of an asynchronous FIFO 
 
 The design supports independent write and read clock domains and uses pointer synchronization to support safe data transfer across clock domains.
 
-The project also explores FPGA implementation using Xilinx Vivado and ASIC synthesis and physical design using Cadence tools.
+The project also explores FPGA implementation using Xilinx Vivado and ASIC synthesis and physical design using Cadence Genus and Innovus.
 
 Through simulation, FPGA implementation, and ASIC design analysis, the project provides practical experience with asynchronous FIFO architecture, clock-domain crossing, Verilog RTL design, and digital VLSI implementation.
+
+## 14. Author
+
+**Vishal Goram**
+
+GitHub Profile: [GoramVishal](https://github.com/GoramVishal)
+
+Project Repository: [Asynchronous Gray Code FIFO Using Verilog](https://github.com/GoramVishal/Asynchronous_gray_FIFO_Verilog)
