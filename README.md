@@ -136,36 +136,27 @@ gtkwave fifo.vcd
 
 The asynchronous FIFO is implemented on the Xilinx ZedBoard using Vivado.
 
-The FPGA implementation uses a 32-bit data width to make the design suitable for the available physical I/O resources of the board.
+The FPGA implementation uses a 32-bit data width to accommodate the available physical I/O resources of the board.
 
-### FPGA Implementation Steps
+### 6.1 Vivado RTL Schematic
 
-1. Create a Vivado project.
-2. Add the FIFO Verilog RTL.
-3. Add the required constraints file (XDC).
-4. Configure the FPGA design.
-5. Implement the design.
-6. Generate the required bitstream.
-7. Program the ZedBoard.
-8. Observe the FIFO operation using VIO and ILA.
+The following schematic illustrates the RTL design structure of the asynchronous FIFO.
 
-### FPGA Design Resources
+![Vivado RTL Schematic](./FPGA_Vivado/schematic.png)
 
-**Vivado RTL Schematic**
+### 6.2 FPGA Block Diagram Using VIO and ILA
 
-[View Vivado RTL Schematic (PDF)](./FPGA_Vivado/schematic.pdf)
+The following block diagram illustrates the FPGA implementation using Virtual Input/Output (VIO) and Integrated Logic Analyzer (ILA).
 
-**FPGA Block Diagram Using VIO and ILA**
+![FPGA Block Diagram Using VIO and ILA](./FPGA_Vivado/block_diagram_vio_ila.png)
 
-[View FPGA Block Diagram (PDF)](./FPGA_Vivado/block_diagram_vio_ila.pdf)
-
-**FPGA Constraints**
-
-The XDC constraints file is available in the `FPGA_Vivado/Constraints/` directory.
-
-**FPGA Implementation Result**
+### 6.3 FPGA Implementation Result
 
 ![Vivado FPGA Results](./FPGA_Vivado/results.jpeg)
+
+### 6.4 FPGA Constraints
+
+The XDC constraints file is available in the `FPGA_Vivado/Constraints/` directory.
 
 ## 7. ASIC Implementation Using Cadence Tools
 
