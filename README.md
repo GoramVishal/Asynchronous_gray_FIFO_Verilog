@@ -103,6 +103,7 @@ These conditions help prevent data overflow and underflow.
 The FIFO RTL is written in Verilog HDL.
 
 The design includes:
+
 - FIFO memory
 - Binary write and read pointers
 - Gray Code pointer generation
@@ -151,21 +152,17 @@ The FPGA implementation uses a 32-bit data width to make the design suitable for
 
 ### FPGA Design Resources
 
-**Vivado RTL Schematic**
-
-[View Vivado RTL Schematic (PDF)](./FPGA_Vivado/schematic.pdf)
-
 **FPGA Block Diagram Using VIO and ILA**
 
-[View FPGA Block Diagram (PDF)](./FPGA_Vivado/block_diagram_vio_ila.pdf)
+[View FPGA Block Diagram (PDF)](./block_diagram_using_vio%26ila.pdf)
 
 **FPGA Constraints**
 
-The XDC constraints file is available in the `FPGA_Vivado/Constraints/` directory.
+The XDC constraints file is available in the `Constraints/` directory.
 
 **FPGA Implementation Result**
 
-![Vivado FPGA Results](./FPGA_Vivado/results.jpeg)
+![Vivado FPGA Results](./results.jpeg)
 
 ## 7. ASIC Implementation Using Cadence Tools
 
@@ -224,7 +221,15 @@ The implementation reports can be used to study area, power, and timing characte
 
 Actual numerical comparisons should be added after confirming the corresponding report values and ensuring that the measurement conditions are comparable.
 
-## 9. Repository Structure
+## 9. Project Documentation
+
+The complete project report provides detailed information about the asynchronous FIFO design, architecture, Verilog implementation, simulation, FPGA implementation, and ASIC design analysis.
+
+**Complete Project Report**
+
+[📄 View / Open Project Report (PDF)](./Documentation/Asynchronous_FIFO_Project_Report.pdf)
+
+## 10. Repository Structure
 
 ```text
 Asynchronous_gray_FIFO_Verilog/
@@ -239,14 +244,12 @@ Asynchronous_gray_FIFO_Verilog/
 │   └── power_report2.png
 │
 ├── Documentation/
-│   └── Project Report (PDF)
+│   └── Asynchronous_FIFO_Project_Report.pdf
 │
 ├── FPGA_Vivado/
-│   ├── Constraints/
-│   │   └── FIFO constraints file (.xdc)
-│   ├── results.jpeg
-│   ├── schematic.pdf
-│   └── block_diagram_vio_ila.pdf
+│
+├── Constraints/
+│   └── FIFO constraints file (.xdc)
 │
 ├── RTL/
 │   └── fifo.v
@@ -254,10 +257,12 @@ Asynchronous_gray_FIFO_Verilog/
 ├── Testbench/
 │   └── fifo_tb.v
 │
+├── block_diagram_using_vio&ila.pdf
+├── results.jpeg
 └── README.md
 ```
 
-## 10. Technologies Used
+## 11. Technologies Used
 
 | Technology | Purpose |
 |---|---|
@@ -272,7 +277,7 @@ Asynchronous_gray_FIFO_Verilog/
 | Cadence Innovus | ASIC physical design |
 | GitHub | Project documentation and version control |
 
-## 11. Applications of Asynchronous FIFO
+## 12. Applications of Asynchronous FIFO
 
 Asynchronous FIFOs are commonly used in:
 
@@ -283,7 +288,7 @@ Asynchronous FIFOs are commonly used in:
 - Network interface designs
 - SoC and ASIC architectures
 
-## 12. Conclusion
+## 13. Conclusion
 
 This project demonstrates the design and implementation of an asynchronous FIFO using Gray Code pointers in Verilog HDL.
 
@@ -292,11 +297,3 @@ The design supports independent write and read clock domains and uses pointer sy
 The project also explores FPGA implementation using Xilinx Vivado and ASIC synthesis and physical design using Cadence tools.
 
 Through simulation, FPGA implementation, and ASIC design analysis, the project provides practical experience with asynchronous FIFO architecture, clock-domain crossing, Verilog RTL design, and digital VLSI implementation.
-
-## 13. Author
-
-**Vishal Goram**
-
-GitHub: [GoramVishal](https://github.com/GoramVishal)
-
-Project Repository: [Asynchronous Gray Code FIFO Using Verilog](https://github.com/GoramVishal/Asynchronous_gray_FIFO_Verilog)
