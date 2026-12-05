@@ -1,43 +1,31 @@
-# Asynchronous Gray Code FIFO Design Using Verilog
-
-<p align="center">
-  <h2 align="center">Asynchronous FIFO Design and Verification</h2>
-  <p align="center">FPGA Implementation using Xilinx Vivado and ASIC Implementation using Cadence EDA Tools</p>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/HDL-Verilog-blue">
-  <img src="https://img.shields.io/badge/FPGA-ZedBoard-orange">
-  <img src="https://img.shields.io/badge/ASIC-Cadence-green">
-  <img src="https://img.shields.io/badge/Design-Asynchronous%20FIFO-purple">
-</p>
-
----
+# Asynchronous Gray Code FIFO Design Using Verilog HDL
 
 ## 1. Project Overview
 
-This project focuses on the design and verification of a **128-bit Asynchronous Gray Code FIFO (First-In First-Out)** using Verilog HDL.
+This project implements a **128-bit Asynchronous FIFO (First-In First-Out) using Gray Code pointers** in Verilog HDL.
 
-An asynchronous FIFO is used to transfer data between two independent clock domains operating at different frequencies.
+An asynchronous FIFO is a memory buffer used to transfer data between two independent clock domains. It allows data to be written using one clock and read using another clock, even when the two clocks operate at different frequencies.
 
-The design uses binary and Gray Code pointers for memory addressing and pointer synchronization. Gray Code synchronization helps reduce the risk of clock domain crossing errors.
+The design uses Gray Code pointers and synchronizer circuits to safely transfer pointer information between the write and read clock domains.
 
-The project explores RTL design, functional verification, FPGA implementation using Xilinx Vivado, and ASIC synthesis and physical design using Cadence EDA tools.
+The project explores both FPGA and ASIC implementation approaches:
 
-A 32-bit version is also used for FPGA implementation targeting the ZedBoard, considering its available physical I/O resources.
+- **FPGA Implementation:** Xilinx Vivado using the ZedBoard.
+- **ASIC Implementation:** Cadence Genus synthesis and Innovus physical design.
+- **Functional Verification:** Icarus Verilog and GTKWave.
+
+The original design uses a 128-bit data width. A 32-bit version is also used for the ZedBoard implementation to accommodate the available physical I/O resources.
 
 ## 2. Project Objectives
 
-- Design an asynchronous FIFO using Verilog HDL.
-- Implement independent read and write clock domains.
-- Implement binary and Gray Code pointers.
-- Implement pointer synchronization between clock domains.
-- Design FIFO full and empty detection logic.
-- Verify functionality using a Verilog testbench.
-- Perform FPGA implementation using Xilinx Vivado.
-- Perform ASIC synthesis using Cadence Genus.
-- Explore physical design using Cadence Innovus.
-- Analyze implementation reports and power consumption.
+- Design a 128-bit asynchronous FIFO using Verilog HDL.
+- Implement independent write and read clock domains.
+- Use Gray Code pointers for safe clock-domain crossing.
+- Design full and empty detection logic.
+- Verify FIFO functionality using a Verilog testbench.
+- Implement and observe the design using Xilinx Vivado.
+- Perform ASIC synthesis and physical design using Cadence tools.
+- Study and compare FPGA and ASIC implementation results.
 
 ## 3. Design Specifications
 
@@ -50,29 +38,45 @@ A 32-bit version is also used for FPGA implementation targeting the ZedBoard, co
 | Write Clock | Independent clock |
 | Read Clock | Independent clock |
 | Pointer Type | Binary and Gray Code |
-| Synchronization | Gray Code pointer synchronization |
+| Clock Domain Crossing | Two-stage synchronizer |
+| Full Detection | Gray Code pointer comparison |
+| Empty Detection | Gray Code pointer comparison |
 | HDL | Verilog |
+| FPGA Tool | Xilinx Vivado |
+| ASIC Tools | Cadence Genus and Innovus |
 
-## 4. FIFO Architecture and Working Principle
+## 4. FIFO Architecture
 
-The asynchronous FIFO consists of two independent clock domains:
+The asynchronous FIFO consists of the following main blocks:
 
-1. Write Clock Domain
-2. Read Clock Domain
+1. FIFO memory
+2. Write pointer logic
+3. Read pointer logic
+4. Binary-to-Gray Code conversion
+5. Gray-to-binary pointer handling, where required
+6. Write-domain synchronizer
+7. Read-domain synchronizer
+8. FIFO full and empty detection logic
 
-The FIFO uses memory storage, binary pointers, Gray Code conversion and synchronizer registers.
+### 4.1 Write Operation
 
-### Main Functional Blocks
+- Data is written into FIFO memory using the write clock.
+- The write pointer is updated when write enable is active and the FIFO is not full.
+- The binary write pointer is converted into Gray Code.
+- The Gray Code pointer is synchronized into the read clock domain.
 
-- **FIFO Memory:** Stores incoming data.
-- **Write Pointer:** Maintains the memory write address.
-- **Read Pointer:** Maintains the memory read address.
-- **Binary-to-Gray Conversion:** Converts binary pointers into Gray Code.
-- **Synchronizers:** Transfer Gray Code pointer information between clock domains.
-- **Full Detection:** Prevents writing when the FIFO is full.
-- **Empty Detection:** Prevents reading when the FIFO is empty.
+### 4.2 Read Operation
 
-### Binary to Gray Code Conversion
+- Data is read from FIFO memory using the read clock.
+- The read pointer is updated when read enable is active and the FIFO is not empty.
+- The binary read pointer is converted into Gray Code.
+- The Gray Code pointer is synchronized into the write clock domain.
+
+### 4.3 Gray Code Conversion
+
+Gray Code is used because only one bit changes between consecutive Gray Code values. This helps reduce the risk of incorrect pointer sampling during clock-domain crossing.
+
+The binary-to-Gray conversion equation is:
 
 \[
 G = B \oplus (B >> 1)
@@ -80,122 +84,147 @@ G = B \oplus (B >> 1)
 
 Where:
 
-- G = Gray Code
-- B = Binary Code
-- XOR = Exclusive OR operation
+- \(G\) = Gray Code value
+- \(B\) = Binary value
+- \(`^`) = XOR operation
+- \(>>\) = Right shift operation
+
+### 4.4 FIFO Full and Empty Detection
+
+The FIFO uses synchronized Gray Code pointers to determine its status.
+
+- **FIFO Full:** Prevents additional write operations when the FIFO is full.
+- **FIFO Empty:** Prevents read operations when no data is available.
+
+These conditions help prevent data overflow and underflow.
 
 ## 5. RTL Design and Functional Verification
 
-The RTL design is developed using Verilog HDL and verified using a separate testbench.
+The FIFO RTL is written in Verilog HDL.
 
-| File | Description |
-|---|---|
-| `fifo.v` | Asynchronous FIFO RTL design |
-| `fifo_tb.v` | FIFO verification testbench |
+The design includes:
+- FIFO memory
+- Binary write and read pointers
+- Gray Code pointer generation
+- Pointer synchronizer circuits
+- Full and empty detection
+- Independent write and read clock domains
 
-### Verification Objectives
+### Simulation Tools
 
-- Write operation verification.
-- Read operation verification.
-- FIFO full detection.
-- FIFO empty detection.
-- Data ordering verification.
-- Independent read and write clock verification.
+- Icarus Verilog
+- GTKWave
 
-### Simulation Results
+### Simulation Procedure
 
-The following image shows the simulation results uploaded in the ASIC_Cadence folder.
+1. Compile the RTL and testbench files.
+2. Run the simulation.
+3. Generate the VCD waveform file.
+4. Open the waveform using GTKWave.
+5. Observe write and read operations.
+6. Verify the FIFO full and empty conditions.
 
-![FIFO Simulation Results](ASIC_Cadence/simulation_results.png)
+### Simulation Commands
 
-## 6. FPGA Implementation – Xilinx Vivado
+```bash
+iverilog -o fifo_tb.vvp fifo.v fifo_tb.v
+vvp fifo_tb.vvp
+gtkwave fifo.vcd
+```
 
-The asynchronous FIFO design is targeted for FPGA implementation using Xilinx Vivado.
+## 6. FPGA Implementation Using Xilinx Vivado
 
-### Target Hardware
+The asynchronous FIFO is implemented on the Xilinx ZedBoard using Vivado.
 
-| Parameter | Details |
-|---|---|
-| FPGA Board | ZedBoard |
-| Design Tool | Xilinx Vivado |
-| HDL | Verilog |
-| FPGA Data Width | 32 bits |
-| FIFO Depth | 16 words |
+The FPGA implementation uses a 32-bit data width to make the design suitable for the available physical I/O resources of the board.
 
-### FPGA Implementation Results
+### FPGA Implementation Steps
 
-![Vivado FPGA Results](FPGA_Vivado/results.jpeg)
+1. Create a Vivado project.
+2. Add the FIFO Verilog RTL.
+3. Add the required constraints file (XDC).
+4. Configure the FPGA design.
+5. Implement the design.
+6. Generate the required bitstream.
+7. Program the ZedBoard.
+8. Observe the FIFO operation using VIO and ILA.
 
-### FPGA RTL Schematic
+### FPGA Design Resources
 
-The Vivado schematic is available in PDF format.
+**Vivado RTL Schematic**
 
-[**View FPGA RTL Schematic (PDF)**](FPGA_Vivado/schematic.pdf)
+[View Vivado RTL Schematic (PDF)](./FPGA_Vivado/schematic.pdf)
 
-### FPGA Block Diagram
+**FPGA Block Diagram Using VIO and ILA**
 
-[**View FPGA Block Diagram (PDF)**](FPGA_Vivado/block_diagram_using_vio%26ila.pdf)
+[View FPGA Block Diagram (PDF)](./FPGA_Vivado/block_diagram_vio_ila.pdf)
 
-### FPGA Constraints
+**FPGA Constraints**
 
-The XDC constraints file is maintained in the FPGA_Vivado/Constraints directory.
+The XDC constraints file is available in the `FPGA_Vivado/Constraints/` directory.
 
-[**View FPGA Constraints Folder**](FPGA_Vivado/Constraints/)
+**FPGA Implementation Result**
 
-## 7. ASIC Implementation – Cadence EDA Tools
+![Vivado FPGA Results](./FPGA_Vivado/results.jpeg)
 
-The asynchronous FIFO RTL design is also explored through an ASIC design flow.
+## 7. ASIC Implementation Using Cadence Tools
+
+The same FIFO design is also considered for ASIC implementation using Cadence tools.
+
+### ASIC Design Flow
+
+**RTL Design → Synthesis → Floorplanning → Placement → Clock Tree Synthesis → Routing**
 
 ### Tools Used
 
-| Tool | Purpose |
-|---|---|
-| Cadence Genus | RTL Synthesis |
-| Cadence Innovus | Physical Design |
+- Cadence Genus – RTL synthesis
+- Cadence Innovus – Physical design
 
-### ASIC Synthesis – Area Analysis
+### ASIC Design Results
 
-The following report contains the synthesis area information.
+**Genus Area Report**
 
-[**View Genus Area Report**](ASIC_Cadence/genus_area.rpt)
+[View Genus Area Report](./ASIC_Cadence/genus_area.rpt)
 
-### ASIC Power Analysis
+**Synthesized Netlist**
 
-![ASIC Power Report 1](ASIC_Cadence/power_report1.png)
+[View Synthesized Netlist](./ASIC_Cadence/netlist.v)
 
-![ASIC Power Report 2](ASIC_Cadence/power_report2.png)
+**Power Report**
 
-[**View Power Report (Text)**](ASIC_Cadence/power_report.txt)
+[View Power Report](./ASIC_Cadence/power_report.txt)
 
-### ASIC Physical Design – Floorplan
+**Floorplan Result**
 
-The floorplan view of the FIFO implementation is shown below.
+![FIFO Floorplan](./ASIC_Cadence/fifo_layout_floorplan.gif)
 
-![FIFO Floorplan](ASIC_Cadence/fifo_layout_floorplan.gif)
+**Routed Layout Result**
 
-### ASIC Physical Design – Routed Layout
+![FIFO Routed Layout](./ASIC_Cadence/fifo_layout_routed.png)
 
-The routed layout represents the physical implementation result.
+**Power Analysis Results**
 
-![FIFO Routed Layout](ASIC_Cadence/fifo_layout_routed.png)
+![Power Report 1](./ASIC_Cadence/power_report1.png)
+
+![Power Report 2](./ASIC_Cadence/power_report2.png)
 
 ## 8. FPGA and ASIC Comparison
 
-The project explores the differences between FPGA and ASIC implementation.
+The project explores the implementation of the asynchronous FIFO in both FPGA and ASIC design environments.
 
-| Parameter | FPGA | ASIC |
+| Feature | FPGA | ASIC |
 |---|---|---|
-| Platform | ZedBoard | Standard-cell ASIC |
-| Design Tool | Vivado | Cadence Genus |
-| Physical Implementation | FPGA implementation | Cadence Innovus |
-| Input | Verilog RTL | Verilog RTL |
-| Power Analysis | Vivado Power Analysis | Cadence Power Analysis |
-| Area Analysis | FPGA resource utilization | Standard-cell area |
-| Timing Analysis | Vivado timing reports | Cadence timing reports |
+| Design Tool | Xilinx Vivado | Cadence Genus |
+| Hardware Platform | ZedBoard | ASIC design flow |
+| Physical Design | FPGA implementation | Cadence Innovus |
+| Verification | Simulation and hardware observation | RTL simulation and implementation reports |
+| Main Purpose | Functional implementation | Synthesis and physical design analysis |
 
-Actual power, area and timing values should be added from the corresponding validated reports.
+The implementation reports can be used to study area, power, and timing characteristics.
 
-## 9. Project Repository Structure
+Actual numerical comparisons should be added after confirming the corresponding report values and ensuring that the measurement conditions are comparable.
+
+## 9. Repository Structure
 
 ```text
 Asynchronous_gray_FIFO_Verilog/
@@ -207,75 +236,67 @@ Asynchronous_gray_FIFO_Verilog/
 │   ├── netlist.v
 │   ├── power_report.txt
 │   ├── power_report1.png
-│   ├── power_report2.png
-│   ├── simulation_results.png
-│   └── README.md
+│   └── power_report2.png
 │
 ├── Documentation/
-│   ├── Project Report
-│   └── README.md
+│   └── Project Report (PDF)
 │
 ├── FPGA_Vivado/
 │   ├── Constraints/
+│   │   └── FIFO constraints file (.xdc)
 │   ├── results.jpeg
 │   ├── schematic.pdf
-│   ├── block_diagram_using_vio&ila.pdf
-│   └── README.md
+│   └── block_diagram_vio_ila.pdf
 │
 ├── RTL/
-│   ├── fifo.v
-│   └── README.md
+│   └── fifo.v
 │
 ├── Testbench/
-│   ├── fifo_tb.v
-│   └── README.md
+│   └── fifo_tb.v
 │
 └── README.md
 ```
 
-## 10. Technologies and Tools Used
+## 10. Technologies Used
 
-**Hardware Description Language**
-- Verilog HDL
+| Technology | Purpose |
+|---|---|
+| Verilog HDL | RTL design |
+| Icarus Verilog | Functional simulation |
+| GTKWave | Waveform analysis |
+| Xilinx Vivado | FPGA design and implementation |
+| ZedBoard | FPGA hardware platform |
+| VIO | Virtual input/output |
+| ILA | Integrated Logic Analyzer |
+| Cadence Genus | ASIC synthesis |
+| Cadence Innovus | ASIC physical design |
+| GitHub | Project documentation and version control |
 
-**FPGA Design**
-- Xilinx Vivado
-- ZedBoard
+## 11. Applications of Asynchronous FIFO
 
-**Simulation**
-- Icarus Verilog
-- GTKWave
+Asynchronous FIFOs are commonly used in:
 
-**ASIC Design**
-- Cadence Genus
-- Cadence Innovus
-
-**Version Control**
-- GitHub
-
-## 11. Project Report and Documentation
-
-The project documentation contains the design methodology, FIFO architecture, RTL implementation, simulation, FPGA implementation and ASIC design-flow information.
-
-[**Open Project Documentation Folder**](Documentation/)
+- Clock domain crossing circuits
+- Digital communication systems
+- Data buffering systems
+- FPGA-based signal processing
+- Network interface designs
+- SoC and ASIC architectures
 
 ## 12. Conclusion
 
-This project demonstrates the design and verification of an asynchronous FIFO using Verilog HDL and Gray Code pointer synchronization.
+This project demonstrates the design and implementation of an asynchronous FIFO using Gray Code pointers in Verilog HDL.
 
-The design explores two implementation platforms: FPGA using Xilinx Vivado and ASIC using Cadence EDA tools.
+The design supports independent write and read clock domains and uses pointer synchronization to support safe data transfer across clock domains.
 
-It provides practical understanding of asynchronous FIFO architecture, clock domain crossing, RTL verification, FPGA implementation, ASIC synthesis, physical design and power analysis.
+The project also explores FPGA implementation using Xilinx Vivado and ASIC synthesis and physical design using Cadence tools.
+
+Through simulation, FPGA implementation, and ASIC design analysis, the project provides practical experience with asynchronous FIFO architecture, clock-domain crossing, Verilog RTL design, and digital VLSI implementation.
 
 ## 13. Author
 
 **Vishal Goram**
 
-GitHub Profile: [GoramVishal](https://github.com/GoramVishal)
+GitHub: [GoramVishal](https://github.com/GoramVishal)
 
-Project Repository: [Asynchronous Gray FIFO Verilog](https://github.com/GoramVishal/Asynchronous_gray_FIFO_Verilog)
-
----
-
-<p align="center">
-  <b>As
+Project Repository: [Asynchronous Gray Code FIFO Using Verilog](https://github.com/GoramVishal/Asynchronous_gray_FIFO_Verilog)
