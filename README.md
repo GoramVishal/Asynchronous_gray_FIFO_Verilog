@@ -136,19 +136,13 @@ gtkwave fifo.vcd
 
 The asynchronous FIFO is implemented on the Xilinx ZedBoard using Vivado.
 
-The FPGA implementation uses a 32-bit data width to accommodate the available physical I/O resources of the board.
-
 ### 6.1 Vivado RTL Schematic
 
-The following schematic illustrates the RTL design structure of the asynchronous FIFO.
-
-![Vivado RTL Schematic](./FPGA_Vivado/schematic.png)
+[📄 Click Here to View Vivado RTL Schematic](https://github.com/GoramVishal/Asynchronous_gray_FIFO_Verilog/blob/main/FPGA_Vivado/schematic.pdf)
 
 ### 6.2 FPGA Block Diagram Using VIO and ILA
 
-The following block diagram illustrates the FPGA implementation using Virtual Input/Output (VIO) and Integrated Logic Analyzer (ILA).
-
-![FPGA Block Diagram Using VIO and ILA](./FPGA_Vivado/block_diagram_vio_ila.png)
+[📄 Click Here to View FPGA Block Diagram](https://github.com/GoramVishal/Asynchronous_gray_FIFO_Verilog/blob/main/FPGA_Vivado/block_diagram_using_vio%26ila.pdf)
 
 ### 6.3 FPGA Implementation Result
 
